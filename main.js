@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
         document.querySelectorAll(
-            '.service-card, .step-item, .why-feature-row, .testimonials-marquee, .section-header, .hero-content, .hero-visual-wrapper, .methodology-visual, .why-us-visual, .cta-banner'
+            '.service-card, .step-item, .why-feature-row, .testimonials-marquee, .section-header, .hero-content, .methodology-visual, .why-us-visual, .cta-banner'
         ).forEach(el => {
             el.style.opacity = '0';
             el.style.translate = '0 24px';
