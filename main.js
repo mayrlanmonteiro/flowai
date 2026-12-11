@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll(
-        '.service-card, .step-item, .why-feature-row, .testimonial-card, .section-header, .hero-content, .cta-banner'
+        '.service-card, .step-item, .why-feature-row, .testimonials-marquee, .section-header, .hero-content, .cta-banner'
     ).forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(24px)';
@@ -86,14 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 e.preventDefault();
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-        });
-    });
-
-    // --- Testimonial dots ---
-    document.querySelectorAll('.testimonial-dots .dot').forEach(dot => {
-        dot.addEventListener('click', () => {
-            document.querySelectorAll('.testimonial-dots .dot').forEach(d => d.classList.remove('active'));
-            dot.classList.add('active');
         });
     });
 });
