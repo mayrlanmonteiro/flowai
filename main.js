@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     const mobileDrawer = document.getElementById('mobileDrawer');
     const mobileOverlay = document.getElementById('mobileOverlay');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const focusableSelector = 'a[href], button:not([disabled])';
+    let lastFocusedElement = null;
 
     // --- Header scroll ---
     const onScroll = () => {
@@ -15,29 +18,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Mobile Nav ---
     const closeDrawer = () => {
-        mobileDrawer?.classList.remove('open');
+        if (!mobileDrawer?.classList.contains('open')) return;
+
+        mobileDrawer.classList.remove('open');
         mobileOverlay?.classList.remove('active');
         mobileBtn?.setAttribute('aria-expanded', 'false');
-        mobileDrawer?.setAttribute('aria-hidden', 'true');
-        const icon = mobileBtn?.querySelector('i');
-        if (icon) icon.className = 'fa-solid fa-bars';
+        mobileBtn?.setAttribute('aria-label', 'Abrir menu');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+
+        if (lastFocusedElement instanceof HTMLElement) {
+            lastFocusedElement.focus();
+        }
+        lastFocusedElement = null;
     };
 
     const openDrawer = () => {
-        mobileDrawer?.classList.add('open');
+        if (!mobileBtn || !mobileDrawer) return;
+
+        lastFocusedElement = document.activeElement;
+        mobileDrawer.classList.add('open');
         mobileOverlay?.classList.add('active');
-        mobileBtn?.setAttribute('aria-expanded', 'true');
-        mobileDrawer?.setAttribute('aria-hidden', 'false');
-        const icon = mobileBtn?.querySelector('i');
-        if (icon) icon.className = 'fa-solid fa-xmark';
+        mobileBtn.setAttribute('aria-expanded', 'true');
+        mobileBtn.setAttribute('aria-label', 'Fechar menu');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+
+        requestAnimationFrame(() => {
+            mobileDrawer.querySelector(focusableSelector)?.focus();
+        });
     };
 
     if (mobileBtn && mobileDrawer) {
         mobileBtn.addEventListener('click', () => {
-            const isOpen = mobileDrawer.classList.contains('open');
-            isOpen ? closeDrawer() : openDrawer();
+            mobileDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
         });
 
         mobileOverlay?.addEventListener('click', closeDrawer);
@@ -47,15 +61,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+            if (!mobileDrawer.classList.contains('open')) return;
+
+            if (e.key === 'Escape') {
                 closeDrawer();
+                return;
             }
+
+            if (e.key !== 'Tab') return;
+
+            const focusables = Array.from(mobileDrawer.querySelectorAll(focusableSelector));
+            if (!focusables.length) return;
+
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        });
+
+        // Fecha o menu se a tela passar para o layout desktop
+        const desktopQuery = window.matchMedia('(min-width: 901px)');
+        desktopQuery.addEventListener('change', (e) => {
+            if (e.matches) closeDrawer();
         });
     }
 
     // --- Reveal on scroll ---
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -69,15 +106,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll(
             '.service-card, .step-item, .why-feature-row, .testimonials-marquee, .section-header, .hero-content, .methodology-visual, .why-us-visual, .cta-banner'
         ).forEach(el => {
-            el.style.opacity = '0';
-            el.style.translate = '0 24px';
-            el.style.transition = 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), translate 0.7s cubic-bezier(0.4, 0, 0.2, 1)';
+            el.classList.add('reveal');
             revealObserver.observe(el);
         });
-
-        const style = document.createElement('style');
-        style.textContent = '.revealed{opacity:1!important;translate:0 0!important}';
-        document.head.appendChild(style);
     }
 
     // --- Smooth scroll ---
@@ -85,10 +116,19 @@ document.addEventListener('DOMContentLoaded', () => {
         anchor.addEventListener('click', function (e) {
             const id = this.getAttribute('href');
             if (!id || id === '#') return;
+
             const target = document.querySelector(id);
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!target) return;
+
+            e.preventDefault();
+            target.scrollIntoView({
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                block: 'start'
+            });
+
+            if (target instanceof HTMLElement && target !== document.body) {
+                target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
             }
         });
     });

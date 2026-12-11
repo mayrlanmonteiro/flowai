@@ -9,19 +9,102 @@
         content="A FlowAI cria sites de alta performance e sistemas de automação sob medida que transformam visitantes em clientes e otimizam a operação do seu negócio.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="theme-color" content="#FFFDFB">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="FlowAI">
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="FlowAI">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="FlowAI | Agência de Tecnologia &amp; Marketing Digital Inteligente">
+    <meta property="og:description"
+        content="Criamos sites de alta performance e automações sob medida que transformam visitantes em clientes e otimizam a operação do seu negócio.">
+    <meta property="og:image" content="https://mayrlanmonteiro.github.io/flowai/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FlowAI - Web design de alta conversão e automações inteligentes">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FlowAI | Agência de Tecnologia &amp; Marketing Digital Inteligente">
+    <meta name="twitter:description"
+        content="Criamos sites de alta performance e automações sob medida que transformam visitantes em clientes.">
+    <meta name="twitter:image" content="https://mayrlanmonteiro.github.io/flowai/og-image.jpg">
 
     <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "FlowAI",
+      "description": "Agência de tecnologia e marketing digital especializada em sites de alta performance, SEO, tráfego pago, automação e CRM.",
+      "email": "contato@flowai.com.br",
+      "telephone": "+55-86-99952-7416",
+      "areaServed": "BR",
+      "knowsAbout": ["Web design", "SEO", "Tráfego pago", "Automação", "CRM"]
+    }
+    </script>
 
     <link rel="stylesheet" href="style.css">
+
+    <noscript>
+        <style>
+            .header {
+                position: static !important;
+                background: var(--bg-main);
+            }
+
+            .hero {
+                padding-top: 48px !important;
+            }
+
+            .mobile-menu-btn {
+                display: none !important;
+            }
+
+            .nav-menu {
+                display: flex !important;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            @media (max-width: 900px) {
+                .nav-container {
+                    flex-wrap: wrap;
+                    gap: 12px;
+                }
+
+                .nav-menu {
+                    width: 100%;
+                }
+            }
+        </style>
+    </noscript>
 </head>
 
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- Sprite de ícones SVG (substitui o Font Awesome) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+        <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="icon-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.38l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94L12 2.6Z"/></symbol>
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.03 1.01-1.03 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.12-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.21-6.17-3.48-8.41Z"/></symbol>
+        <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z"/></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20.5 20.5-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="icon-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m22 7-10 6L2 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 21h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="11" width="3.5" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10.25" y="7" width="3.5" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15.5" y="3.5" width="3.5" height="14.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="icon-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09ZM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2ZM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </svg>
+
     <!-- HEADER -->
     <header class="header">
         <div class="container nav-container">
@@ -36,15 +119,16 @@
                 <a href="#depoimentos">Clientes</a>
             </nav>
             <a href="https://wa.me/5586999527416" target="_blank" rel="noopener" class="btn btn-primary header-cta">Começar Projeto</a>
-            <button class="mobile-menu-btn" aria-label="Abrir Menu" aria-expanded="false" aria-controls="mobileDrawer">
-                <i class="fa-solid fa-bars"></i>
+            <button class="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg class="icon icon-menu" aria-hidden="true" focusable="false"><use href="#icon-menu"></use></svg>
+                <svg class="icon icon-close" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
             </button>
         </div>
     </header>
 
     <!-- MOBILE NAV -->
     <div class="mobile-nav-overlay" id="mobileOverlay"></div>
-    <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true" role="dialog" aria-label="Menu de navegação">
+    <div class="mobile-nav-drawer" id="mobileDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menu de navegação">
         <a href="#inicio">Início</a>
         <a href="#servicos">Serviços</a>
         <a href="#metodologia">Metodologia</a>
@@ -53,7 +137,7 @@
         <a href="https://wa.me/5586999527416" target="_blank" rel="noopener" class="btn btn-primary">Começar Projeto</a>
     </div>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
         <!-- SECTION 1: HERO -->
         <section id="inicio" class="hero">
             <div class="dot-grid dot-grid-top-left"></div>
@@ -96,7 +180,7 @@
                             </svg>
                         </div>
                         <div class="service-icon-wrapper icon-yellow">
-                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg>
                         </div>
                         <h3>SEO &amp; Performance</h3>
                         <p>Melhore sua visibilidade no Google e atraia um tráfego qualificado de forma duradoura e consistente.</p>
@@ -124,7 +208,7 @@
                             </svg>
                         </div>
                         <div class="service-icon-wrapper icon-green">
-                            <i class="fa-solid fa-bullhorn"></i>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-megaphone"></use></svg>
                         </div>
                         <h3>Tráfego &amp; Anúncios</h3>
                         <p>Campanhas altamente segmentadas para gerar mais leads qualificados e aumentar suas vendas rapidamente.</p>
@@ -155,7 +239,7 @@
                             </svg>
                         </div>
                         <div class="service-icon-wrapper icon-purple">
-                            <i class="fa-solid fa-envelope"></i>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>
                         </div>
                         <h3>Automação &amp; CRM</h3>
                         <p>Converta e fidelize clientes graças a fluxos automatizados de atendimento e e-mail marketing estratégico.</p>
@@ -187,7 +271,7 @@
                             </svg>
                         </div>
                         <div class="service-icon-wrapper icon-orange">
-                            <i class="fa-solid fa-chart-column"></i>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg>
                         </div>
                         <h3>Análise &amp; Estratégia</h3>
                         <p>Tome as melhores decisões baseadas em dados reais e uma estratégia totalmente personalizada.</p>
@@ -307,19 +391,19 @@
                     <div class="why-features">
                         <div class="why-feature-row">
                             <div class="feature-badge icon-orange">
-                                <i class="fa-solid fa-users"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-users"></use></svg>
                             </div>
                             <h4>Uma equipe de especialistas à sua escuta</h4>
                         </div>
                         <div class="why-feature-row">
                             <div class="feature-badge icon-green">
-                                <i class="fa-solid fa-sliders"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-sliders"></use></svg>
                             </div>
                             <h4>Estratégias 100% personalizadas para o seu mercado</h4>
                         </div>
                         <div class="why-feature-row">
                             <div class="feature-badge icon-purple">
-                                <i class="fa-solid fa-rocket"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-rocket"></use></svg>
                             </div>
                             <h4>Resultados concretos que fazem a diferença no seu faturamento</h4>
                         </div>
@@ -393,12 +477,12 @@
                                     <p>CEO, TechLogix</p>
                                 </div>
                             </div>
-                            <div class="rating-stars" aria-label="5 de 5 estrelas">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                            <div class="rating-stars" role="img" aria-label="5 de 5 estrelas">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"A FlowAI redesenhou nossa landing page e o resultado foi imediato: aumentamos a conversão em 40% já no primeiro mês!"</p>
                         </div>
@@ -413,12 +497,12 @@
                                     <p>Diretora Comercial, PrimeHouse</p>
                                 </div>
                             </div>
-                            <div class="rating-stars" aria-label="5 de 5 estrelas">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                            <div class="rating-stars" role="img" aria-label="5 de 5 estrelas">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"Finalmente encontramos uma agência que une design impecável e estratégia de vendas real. O atendimento superou as expectativas!"</p>
                         </div>
@@ -433,12 +517,12 @@
                                     <p>Fundador, EduTech</p>
                                 </div>
                             </div>
-                            <div class="rating-stars" aria-label="5 de 5 estrelas">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                            <div class="rating-stars" role="img" aria-label="5 de 5 estrelas">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"A automação de atendimento implementada pela FlowAI otimizou nossa rotina e triplicou nossa capacidade de captar novos clientes."</p>
                         </div>
@@ -453,12 +537,12 @@
                                     <p>Head de Marketing, NovaMed</p>
                                 </div>
                             </div>
-                            <div class="rating-stars" aria-label="5 de 5 estrelas">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                            <div class="rating-stars" role="img" aria-label="5 de 5 estrelas">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"Com o novo funil e os fluxos automatizados no WhatsApp, reduzimos nosso tempo de resposta para segundos e dobramos os agendamentos."</p>
                         </div>
@@ -473,12 +557,12 @@
                                     <p>Sócio-Diretor, Veloce Logística</p>
                                 </div>
                             </div>
-                            <div class="rating-stars" aria-label="5 de 5 estrelas">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                            <div class="rating-stars" role="img" aria-label="5 de 5 estrelas">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"Profissionalismo do diagnóstico à entrega. Hoje temos um site rápido, bem posicionado no Google e integrado direto ao nosso CRM."</p>
                         </div>
@@ -493,12 +577,12 @@
                                     <p>Fundadora, Studio Aura</p>
                                 </div>
                             </div>
-                            <div class="rating-stars" aria-label="5 de 5 estrelas">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                            <div class="rating-stars" role="img" aria-label="5 de 5 estrelas">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"A equipe entendeu nossa marca de primeira. O novo posicionamento digital elevou nossa autoridade e trouxe clientes muito mais qualificados."</p>
                         </div>
@@ -516,11 +600,11 @@
                                 </div>
                             </div>
                             <div class="rating-stars">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"A FlowAI redesenhou nossa landing page e o resultado foi imediato: aumentamos a conversão em 40% já no primeiro mês!"</p>
                         </div>
@@ -536,11 +620,11 @@
                                 </div>
                             </div>
                             <div class="rating-stars">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"Finalmente encontramos uma agência que une design impecável e estratégia de vendas real. O atendimento superou as expectativas!"</p>
                         </div>
@@ -556,11 +640,11 @@
                                 </div>
                             </div>
                             <div class="rating-stars">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"A automação de atendimento implementada pela FlowAI otimizou nossa rotina e triplicou nossa capacidade de captar novos clientes."</p>
                         </div>
@@ -576,11 +660,11 @@
                                 </div>
                             </div>
                             <div class="rating-stars">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"Com o novo funil e os fluxos automatizados no WhatsApp, reduzimos nosso tempo de resposta para segundos e dobramos os agendamentos."</p>
                         </div>
@@ -596,11 +680,11 @@
                                 </div>
                             </div>
                             <div class="rating-stars">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"Profissionalismo do diagnóstico à entrega. Hoje temos um site rápido, bem posicionado no Google e integrado direto ao nosso CRM."</p>
                         </div>
@@ -616,11 +700,11 @@
                                 </div>
                             </div>
                             <div class="rating-stars">
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
-                                <i class="fa-solid fa-star"></i>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
                             </div>
                             <p class="testimonial-quote">"A equipe entendeu nossa marca de primeira. O novo posicionamento digital elevou nossa autoridade e trouxe clientes muito mais qualificados."</p>
                         </div>
@@ -638,7 +722,7 @@
                         <p>Discuta seu projeto com nossos especialistas e receba um diagnóstico gratuito da sua presença digital.</p>
                     </div>
                     <a href="https://wa.me/5586999527416" target="_blank" rel="noopener" class="btn btn-white">
-                        <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i>
+                        <svg class="icon" style="width:18px;height:18px" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>
                         Falar no WhatsApp
                     </a>
                 </div>
@@ -680,13 +764,13 @@
                 <div class="footer-column">
                     <h4>Contato</h4>
                     <ul>
-                        <li><a href="https://wa.me/5586999527416" target="_blank">(86) 9 9952-7416</a></li>
+                        <li><a href="https://wa.me/5586999527416" target="_blank" rel="noopener">(86) 9 9952-7416</a></li>
                         <li><a href="mailto:contato@flowai.com.br">contato@flowai.com.br</a></li>
                     </ul>
                     <div class="social-links" style="margin-top: 16px;">
-                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-instagram"></use></svg></a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-linkedin"></use></svg></a>
+                        <a href="#" class="social-icon" aria-label="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg></a>
                     </div>
                 </div>
             </div>

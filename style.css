@@ -1,11 +1,11 @@
 /* FlowAI Modern Warm Web Design System */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
     /* Brand Colors - FlowAI */
     --primary-green: #7CB342;
     --primary-green-hover: #689F38;
     --primary-green-light: #F1F8E9;
+    --primary-green-glow: rgba(124, 179, 66, 0.25);
 
     --primary-blue: #1A237E;
     --primary-blue-hover: #0D1642;
@@ -64,7 +64,7 @@
     /* Fonts & Spacing */
     --font-main: 'Plus Jakarta Sans', sans-serif;
     --container-width: 1200px;
-    --section-padding: 90px 0;
+    --section-padding: clamp(56px, 8vw, 90px) 0;
 }
 
 * {
@@ -75,7 +75,10 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 92px;
     font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -90,13 +93,13 @@ body {
 .container {
     max-width: var(--container-width);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 clamp(20px, 4vw, 24px);
 }
 
 a {
     text-decoration: none;
     color: inherit;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 ul {
@@ -107,9 +110,59 @@ h1, h2, h3 {
     text-wrap: balance;
 }
 
+p {
+    text-wrap: pretty;
+}
+
 img {
     max-width: 100%;
     display: block;
+}
+
+/* Accessibility */
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--primary-blue);
+    color: var(--white);
+    font-weight: 700;
+    transform: translateY(-160%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid rgba(124, 179, 66, 0.55);
+    outline-offset: 3px;
+}
+
+main:focus,
+section:focus {
+    outline: none;
+}
+
+/* SVG icon sprite (replaces Font Awesome) */
+.svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+    pointer-events: none;
 }
 
 /* Color & Text Utility Classes */
@@ -293,6 +346,18 @@ img {
     background: var(--border-subtle);
 }
 
+.mobile-menu-btn .icon-close {
+    display: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .icon-menu {
+    display: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .icon-close {
+    display: inline-block;
+}
+
 /* Mobile Drawer & Overlay defaults (hidden on desktop) */
 .mobile-nav-overlay,
 .mobile-nav-drawer {
@@ -302,8 +367,8 @@ img {
 /* HERO SECTION */
 .hero {
     position: relative;
-    padding-top: 170px;
-    padding-bottom: 90px;
+    padding-top: clamp(124px, 16vw, 170px);
+    padding-bottom: clamp(56px, 9vw, 90px);
     overflow: hidden;
 }
 
@@ -314,7 +379,7 @@ img {
 }
 
 .hero-content h1 {
-    font-size: clamp(40px, 4.8vw, 60px);
+    font-size: clamp(32px, 6vw, 60px);
     font-weight: 800;
     line-height: 1.15;
     color: var(--text-heading);
@@ -323,7 +388,7 @@ img {
 }
 
 .hero-content p {
-    font-size: 18px;
+    font-size: clamp(16px, 2.2vw, 18px);
     color: var(--text-muted);
     line-height: 1.6;
     margin-bottom: 36px;
@@ -348,7 +413,7 @@ img {
 }
 
 .section-header {
-    margin-bottom: 56px;
+    margin-bottom: clamp(36px, 6vw, 56px);
 }
 
 .section-header h2 {
@@ -910,6 +975,8 @@ img {
 .footer-column a {
     color: #94A3B8;
     font-size: 14px;
+    display: inline-block;
+    padding: 4px 0;
 }
 
 .footer-column a:hover {
@@ -943,6 +1010,57 @@ img {
     padding-top: 30px;
     text-align: center;
     font-size: 14px;
+}
+
+
+/* Reveal on scroll (classe aplicada via JS) */
+.reveal {
+    opacity: 0;
+    translate: 0 24px;
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), translate 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.revealed {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (hover: none) {
+    .service-card:hover,
+    .why-feature-row:hover,
+    .testimonial-card:hover,
+    .btn:hover {
+        transform: none;
+    }
+
+    .service-card:hover .service-visual,
+    .service-card:hover .service-icon-wrapper {
+        transform: none;
+    }
+
+    .service-card:hover .service-accent-line {
+        width: 40px;
+    }
 }
 
 
@@ -986,6 +1104,10 @@ img {
 }
 
 @media (max-width: 900px) {
+    .header {
+        padding: 16px 0;
+    }
+
     .nav-menu {
         display: none;
     }
@@ -996,6 +1118,9 @@ img {
 
     .mobile-menu-btn {
         display: flex;
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
     }
 
     .mobile-nav-overlay {
@@ -1018,13 +1143,12 @@ img {
         position: fixed;
         top: 0;
         right: 0;
-        width: 80%;
-        max-width: 320px;
+        width: min(86vw, 340px);
         height: 100vh;
         height: 100dvh;
         background: var(--white);
         z-index: 1001;
-        padding: 80px 30px 30px;
+        padding: calc(76px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
         box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
         transform: translateX(100%);
         visibility: hidden;
@@ -1033,6 +1157,8 @@ img {
         flex-direction: column;
         gap: 0;
         overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
     }
 
     .mobile-nav-drawer.open {
@@ -1071,12 +1197,16 @@ img {
     }
 
     .testimonial-card {
-        flex: 0 0 300px;
+        flex: 0 0 min(300px, 84vw);
         padding: 24px 20px;
     }
 
     .cta-banner {
         padding: 36px 24px;
+    }
+
+    .methodology-section {
+        border-radius: 32px;
     }
 }
 
@@ -1087,5 +1217,125 @@ img {
 
     .footer-grid {
         grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer {
+        padding: 56px 0 24px;
+    }
+
+    .footer-brand p {
+        max-width: none;
+    }
+
+    .social-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .social-icon .icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        letter-spacing: -0.5px;
+    }
+
+    .hero-content p {
+        margin-bottom: 28px;
+    }
+
+    .hero-actions .btn,
+    .methodology-ctas .btn,
+    .why-us-content > .btn {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .service-card {
+        padding: 26px 20px;
+    }
+
+    .step-item {
+        gap: 14px;
+    }
+
+    .step-number {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 14px;
+    }
+
+    .why-feature-row {
+        padding: 14px 16px;
+    }
+
+    .why-feature-row h4 {
+        font-size: 14px;
+    }
+
+    .method-card-mockup,
+    .why-us-card-mockup {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .method-visual-scene,
+    .analytics-scene {
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .methodology-section {
+        border-radius: 28px;
+        margin: 12px 0;
+    }
+
+    .cta-banner-section {
+        padding: 48px 0 64px;
+    }
+
+    .cta-banner {
+        padding: 32px 20px;
+        border-radius: 22px;
+    }
+
+    .cta-banner .btn {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .footer-grid {
+        gap: 28px;
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .testimonial-card {
+        flex-basis: 88vw;
+    }
+
+    .cta-banner {
+        padding: 28px 16px;
+    }
+
+    .footer-bottom {
+        font-size: 13px;
     }
 }
