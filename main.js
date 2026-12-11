@@ -54,27 +54,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Reveal on scroll ---
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                revealObserver.unobserve(entry.target);
-            }
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll(
+            '.service-card, .step-item, .why-feature-row, .testimonials-marquee, .section-header, .hero-content, .hero-visual-wrapper, .methodology-visual, .why-us-visual, .cta-banner'
+        ).forEach(el => {
+            el.style.opacity = '0';
+            el.style.translate = '0 24px';
+            el.style.transition = 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), translate 0.7s cubic-bezier(0.4, 0, 0.2, 1)';
+            revealObserver.observe(el);
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll(
-        '.service-card, .step-item, .why-feature-row, .testimonials-marquee, .section-header, .hero-content, .cta-banner'
-    ).forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(24px)';
-        el.style.transition = 'opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1)';
-        revealObserver.observe(el);
-    });
-
-    const style = document.createElement('style');
-    style.textContent = '.revealed{opacity:1!important;transform:translateY(0)!important}';
-    document.head.appendChild(style);
+        const style = document.createElement('style');
+        style.textContent = '.revealed{opacity:1!important;translate:0 0!important}';
+        document.head.appendChild(style);
+    }
 
     // --- Smooth scroll ---
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
