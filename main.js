@@ -269,6 +269,46 @@ if (revealElements.length) {
     }
 }
 
+const processGrid = doc.querySelector('.process-grid');
+if (processGrid) {
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+        processGrid.classList.add('is-line-visible');
+    } else {
+        const lineObserver = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            processGrid.classList.add('is-line-visible');
+            lineObserver.unobserve(processGrid);
+        }, { threshold: 0.2 });
+        lineObserver.observe(processGrid);
+    }
+}
+
+/* ---------------------------------------------------------
+   Navegação — indicador de seção ativa
+   --------------------------------------------------------- */
+
+const navLinks = Array.from(doc.querySelectorAll('.nav a[href^="#"]'));
+const trackedSections = navLinks
+    .map((link) => {
+        const id = link.getAttribute('href');
+        const section = id ? doc.querySelector(id) : null;
+        return section ? { link, section } : null;
+    })
+    .filter(Boolean);
+
+if (trackedSections.length && 'IntersectionObserver' in window) {
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) => link.classList.remove('is-active'));
+            const match = trackedSections.find((item) => item.section === entry.target);
+            match?.link.classList.add('is-active');
+        });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    trackedSections.forEach(({ section }) => navObserver.observe(section));
+}
+
 /* ---------------------------------------------------------
    Navegação por âncoras — foco no destino
    --------------------------------------------------------- */
