@@ -271,6 +271,7 @@
             <div class="hero-bg" aria-hidden="true">
                 <div class="dot-grid"></div>
                 <div class="hero-glow"></div>
+                <div class="hero-glow hero-glow--cool"></div>
             </div>
 
             <div class="container hero-grid">
@@ -299,44 +300,46 @@
                 </div>
 
                 <div class="hero-visual hero-anim delay-3">
-                    <div class="hero-mock" aria-hidden="true">
-                        <div class="browser-card">
-                            <div class="browser-bar">
-                                <span class="browser-dots"><i></i><i></i><i></i></span>
-                                <span class="browser-url">seunegocio.com.br</span>
-                                <span class="browser-tag">Exemplo</span>
-                            </div>
-                            <div class="browser-page">
-                                <span class="mock-eyebrow">Clínica • Exemplo</span>
-                                <p class="mock-title">Agende sua avaliação hoje.</p>
-                                <p class="mock-text">Atendimento humano com a tecnologia cuidando do processo.</p>
-                                <span class="mock-button">Agendar pelo WhatsApp
-                                    <svg class="icon" focusable="false"><use href="#icon-arrow"></use></svg>
-                                </span>
-                                <div class="mock-trust">
-                                    <span class="mock-avatars"><span>M</span><span>J</span><span>A</span></span>
-                                    <span>Resposta em até 2 min</span>
+                    <div class="hero-stage">
+                        <div class="hero-mock" aria-hidden="true" data-scene>
+                            <div class="browser-card">
+                                <div class="browser-bar">
+                                    <span class="browser-dots"><i></i><i></i><i></i></span>
+                                    <span class="browser-url">seunegocio.com.br</span>
+                                    <span class="browser-tag">Exemplo</span>
+                                </div>
+                                <div class="browser-page">
+                                    <span class="mock-eyebrow">Clínica • Exemplo</span>
+                                    <p class="mock-title">Agende sua avaliação hoje.</p>
+                                    <p class="mock-text">Atendimento humano com a tecnologia cuidando do processo.</p>
+                                    <span class="mock-button">Agendar pelo WhatsApp
+                                        <svg class="icon" focusable="false"><use href="#icon-arrow"></use></svg>
+                                    </span>
+                                    <div class="mock-trust">
+                                        <span class="mock-avatars"><span>M</span><span>J</span><span>A</span></span>
+                                        <span>Resposta em até 2 min</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="chat-card">
-                            <div class="chat-head">
-                                <span class="chat-avatar">F</span>
-                                <span class="chat-name"><strong>FlowAI</strong><small>online agora</small></span>
-                                <span class="chat-online"></span>
+                            <div class="chat-card">
+                                <div class="chat-head">
+                                    <span class="chat-avatar">F</span>
+                                    <span class="chat-name"><strong>FlowAI</strong><small>online agora</small></span>
+                                    <span class="chat-online"></span>
+                                </div>
+                                <div class="chat-bubble bubble-in">Oi! Vim pelo site e quero agendar uma avaliação.</div>
+                                <div class="chat-bubble bubble-out">Perfeito! Tenho horários amanhã às 9h ou 14h. Qual prefere?</div>
+                                <div class="chat-status">
+                                    <svg class="icon" focusable="false"><use href="#icon-check"></use></svg>
+                                    Lead qualificado automaticamente
+                                </div>
                             </div>
-                            <div class="chat-bubble bubble-in">Oi! Vim pelo site e quero agendar uma avaliação.</div>
-                            <div class="chat-bubble bubble-out">Perfeito! Tenho horários amanhã às 9h ou 14h. Qual prefere?</div>
-                            <div class="chat-status">
-                                <svg class="icon" focusable="false"><use href="#icon-check"></use></svg>
-                                Lead qualificado automaticamente
-                            </div>
-                        </div>
 
-                        <div class="lead-badge">
-                            <span class="lead-icon"><svg class="icon" focusable="false"><use href="#icon-zap"></use></svg></span>
-                            <span><strong>Novo lead</strong><small>Respondeu em 3s</small></span>
+                            <div class="lead-badge">
+                                <span class="lead-icon"><svg class="icon" focusable="false"><use href="#icon-zap"></use></svg></span>
+                                <span><strong>Novo lead</strong><small>Respondeu em 3s</small></span>
+                            </div>
                         </div>
                     </div>
 
@@ -368,17 +371,17 @@
                 </div>
 
                 <div class="problem-grid">
-                    <article class="problem-card reveal">
+                    <article class="problem-card reveal tilt" data-tilt="4">
                         <span class="problem-number">01</span>
                         <h3>Visitou e foi embora</h3>
                         <p>Sem uma proposta clara e um próximo passo óbvio, o visitante volta para o Google — e para o concorrente.</p>
                     </article>
-                    <article class="problem-card reveal reveal-d1">
+                    <article class="problem-card reveal reveal-d1 tilt" data-tilt="4">
                         <span class="problem-number">02</span>
                         <h3>Chamou e ninguém respondeu</h3>
                         <p>Cada minuto de espera no WhatsApp reduz a chance de fechar. Sem automação, os leads esfriam.</p>
                     </article>
-                    <article class="problem-card reveal reveal-d2">
+                    <article class="problem-card reveal reveal-d2 tilt" data-tilt="4">
                         <span class="problem-number">03</span>
                         <h3>Procurou e não encontrou você</h3>
                         <p>Sem SEO técnico e conteúdo, seu negócio fica invisível para quem já está pronto para comprar.</p>
@@ -407,7 +410,7 @@
                 </div>
 
                 <div class="services-grid">
-                    <article class="service-card service-card--featured reveal">
+                    <article class="service-card service-card--featured reveal tilt" data-tilt="4.5">
                         <div class="service-top">
                             <span class="service-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-layout"></use></svg></span>
                             <span class="service-index">01</span>
@@ -427,7 +430,7 @@
                         </a>
                     </article>
 
-                    <article class="service-card reveal reveal-d1">
+                    <article class="service-card reveal reveal-d1 tilt" data-tilt="4.5">
                         <div class="service-top">
                             <span class="service-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chat"></use></svg></span>
                             <span class="service-index">02</span>
@@ -446,7 +449,7 @@
                         </a>
                     </article>
 
-                    <article class="service-card reveal reveal-d2">
+                    <article class="service-card reveal reveal-d2 tilt" data-tilt="4.5">
                         <div class="service-top">
                             <span class="service-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart"></use></svg></span>
                             <span class="service-index">03</span>
@@ -484,23 +487,31 @@
                 <ol class="process-grid">
                     <li class="process-step reveal">
                         <span class="step-number">01</span>
-                        <h3>Diagnóstico</h3>
-                        <p>Entendemos seu negócio, seu público e onde estão as oportunidades de melhoria.</p>
+                        <div class="process-card tilt" data-tilt="4">
+                            <h3>Diagnóstico</h3>
+                            <p>Entendemos seu negócio, seu público e onde estão as oportunidades de melhoria.</p>
+                        </div>
                     </li>
                     <li class="process-step reveal reveal-d1">
                         <span class="step-number">02</span>
-                        <h3>Estratégia</h3>
-                        <p>Definimos oferta, jornada e prioridades. Você aprova o plano antes de começarmos.</p>
+                        <div class="process-card tilt" data-tilt="4">
+                            <h3>Estratégia</h3>
+                            <p>Definimos oferta, jornada e prioridades. Você aprova o plano antes de começarmos.</p>
+                        </div>
                     </li>
                     <li class="process-step reveal reveal-d2">
                         <span class="step-number">03</span>
-                        <h3>Execução</h3>
-                        <p>Design, desenvolvimento, integrações e automação. Tudo em um só lugar.</p>
+                        <div class="process-card tilt" data-tilt="4">
+                            <h3>Execução</h3>
+                            <p>Design, desenvolvimento, integrações e automação. Tudo em um só lugar.</p>
+                        </div>
                     </li>
                     <li class="process-step reveal reveal-d3">
                         <span class="step-number">04</span>
-                        <h3>Otimização</h3>
-                        <p>Medimos, testamos e ajustamos para melhorar a conversão de forma contínua.</p>
+                        <div class="process-card tilt" data-tilt="4">
+                            <h3>Otimização</h3>
+                            <p>Medimos, testamos e ajustamos para melhorar a conversão de forma contínua.</p>
+                        </div>
                     </li>
                 </ol>
 
@@ -554,7 +565,7 @@
                     </ul>
                 </div>
 
-                <div class="scorecard reveal">
+                <div class="scorecard reveal tilt" data-tilt="3">
                     <div class="scorecard-head">
                         <span>Relatório de entrega</span>
                         <span class="scorecard-badge">Meta FlowAI</span>
@@ -694,7 +705,7 @@
         <!-- FINAL CTA -->
         <section class="cta-section" id="contato" aria-labelledby="cta-title">
             <div class="container">
-                <div class="cta-card">
+                <div class="cta-card" data-spotlight>
                     <div class="cta-bg" aria-hidden="true">
                         <div class="cta-dots"></div>
                         <div class="cta-glow"></div>
@@ -712,7 +723,7 @@
                         <p class="cta-note">Resposta em até 1h em horário comercial. Sem compromisso.</p>
                     </div>
 
-                    <div class="cta-panel" aria-hidden="true">
+                    <div class="cta-panel tilt" aria-hidden="true" data-tilt="3.5">
                         <div class="cta-panel-head">
                             <span>O que você recebe</span>
                             <span class="cta-panel-badge">Grátis</span>

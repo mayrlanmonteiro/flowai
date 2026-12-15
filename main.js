@@ -335,6 +335,207 @@ doc.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 });
 
 /* ---------------------------------------------------------
+   Experiência 3D — cena do hero, tilt e brilho contextual
+   Ativa apenas em ponteiros finos e sem redução de movimento.
+   --------------------------------------------------------- */
+
+const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+const wideQuery = window.matchMedia('(min-width: 1280px)');
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+/* Cartões com tilt: o ângulo segue o ponteiro e volta ao repouso. */
+const tiltCards = Array.from(doc.querySelectorAll('[data-tilt]'));
+
+const resetTilt = (card) => {
+    card.classList.remove('is-tilting');
+    card.style.removeProperty('--rx');
+    card.style.removeProperty('--ry');
+    card.style.removeProperty('--mx');
+    card.style.removeProperty('--my');
+};
+
+tiltCards.forEach((card) => {
+    const strength = Number.parseFloat(card.dataset.tilt) || 4;
+    let rect = null;
+
+    const canTilt = () => finePointerQuery.matches && !reducedMotion;
+
+    const updateTilt = (event) => {
+        if (!rect) return;
+
+        const px = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+        const py = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+        const rx = (py - 0.5) * 2 * strength;
+        const ry = (0.5 - px) * 2 * strength;
+
+        card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    };
+
+    card.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch' || !canTilt()) return;
+        rect = card.getBoundingClientRect();
+        card.classList.add('is-tilting');
+        updateTilt(event);
+    });
+
+    card.addEventListener('pointermove', (event) => {
+        if (!card.classList.contains('is-tilting')) return;
+        updateTilt(event);
+    });
+
+    card.addEventListener('pointerleave', () => resetTilt(card));
+    card.addEventListener('pointercancel', () => resetTilt(card));
+});
+
+motionQuery.addEventListener?.('change', () => {
+    if (reducedMotion) tiltCards.forEach(resetTilt);
+});
+
+finePointerQuery.addEventListener?.('change', (event) => {
+    if (!event.matches) tiltCards.forEach(resetTilt);
+});
+
+/* Brilho contextual no CTA final */
+const spotlightCards = Array.from(doc.querySelectorAll('[data-spotlight]'));
+
+spotlightCards.forEach((card) => {
+    let rect = null;
+
+    const updateSpotlight = (event) => {
+        if (!rect) return;
+
+        const px = clamp((event.clientX - rect.left) / rect.width, 0, 1);
+        const py = clamp((event.clientY - rect.top) / rect.height, 0, 1);
+
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+    };
+
+    card.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch' || !finePointerQuery.matches || reducedMotion) return;
+        rect = card.getBoundingClientRect();
+        updateSpotlight(event);
+    });
+
+    card.addEventListener('pointermove', (event) => {
+        if (!rect) return;
+        updateSpotlight(event);
+    });
+
+    const clearSpotlight = () => {
+        rect = null;
+        card.style.removeProperty('--mx');
+        card.style.removeProperty('--my');
+    };
+
+    card.addEventListener('pointerleave', clearSpotlight);
+    card.addEventListener('pointercancel', clearSpotlight);
+});
+
+/* Cena do hero: parallax em 3D que acompanha o ponteiro */
+const hero = doc.querySelector('.hero');
+const scene = doc.querySelector('[data-scene]');
+
+if (hero && scene) {
+    const MAX_RX = 4.5;
+    const MAX_RY = 6.5;
+    const EASE = 0.085;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let sceneRaf = 0;
+    let heroInView = true;
+
+    const sceneLive = () => finePointerQuery.matches && wideQuery.matches && !reducedMotion;
+    const sceneEnabled = () => sceneLive() && heroInView;
+
+    const applyScene = () => {
+        scene.style.setProperty('--scene-rx', `${(-currentY * MAX_RX).toFixed(3)}deg`);
+        scene.style.setProperty('--scene-ry', `${(currentX * MAX_RY).toFixed(3)}deg`);
+        scene.style.setProperty('--gx', `${(58 + currentX * 34).toFixed(1)}%`);
+        scene.style.setProperty('--gy', `${(30 + currentY * 26).toFixed(1)}%`);
+    };
+
+    const runScene = () => {
+        sceneRaf = 0;
+        currentX += (targetX - currentX) * EASE;
+        currentY += (targetY - currentY) * EASE;
+
+        const settled = Math.abs(targetX - currentX) < 0.001 && Math.abs(targetY - currentY) < 0.001;
+
+        if (settled) {
+            currentX = targetX;
+            currentY = targetY;
+        }
+
+        applyScene();
+
+        if (!settled) sceneRaf = requestAnimationFrame(runScene);
+    };
+
+    const kickScene = () => {
+        if (!sceneRaf) sceneRaf = requestAnimationFrame(runScene);
+    };
+
+    const syncSceneLive = () => {
+        const live = sceneLive();
+        hero.classList.toggle('is-scene-live', live);
+
+        if (live) {
+            kickScene();
+            return;
+        }
+
+        targetX = 0;
+        targetY = 0;
+        currentX = 0;
+        currentY = 0;
+        cancelAnimationFrame(sceneRaf);
+        sceneRaf = 0;
+
+        ['--scene-rx', '--scene-ry', '--gx', '--gy'].forEach((prop) => scene.style.removeProperty(prop));
+    };
+
+    hero.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse' || !sceneEnabled()) return;
+
+        const rect = hero.getBoundingClientRect();
+        targetX = clamp(((event.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
+        targetY = clamp(((event.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+        kickScene();
+    });
+
+    hero.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        if (sceneLive()) kickScene();
+    });
+
+    if ('IntersectionObserver' in window) {
+        const heroObserver = new IntersectionObserver(([entry]) => {
+            heroInView = entry.isIntersecting;
+            hero.classList.toggle('is-scene-paused', !heroInView);
+
+            if (!heroInView) {
+                targetX = 0;
+                targetY = 0;
+                kickScene();
+            }
+        }, { threshold: 0.05 });
+
+        heroObserver.observe(hero);
+    }
+
+    [finePointerQuery, wideQuery].forEach((query) => query.addEventListener?.('change', syncSceneLive));
+    motionQuery.addEventListener?.('change', syncSceneLive);
+    syncSceneLive();
+}
+
+/* ---------------------------------------------------------
    Ano do rodapé
    --------------------------------------------------------- */
 

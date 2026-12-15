@@ -322,9 +322,25 @@ section:focus {
 }
 
 .btn-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     background: var(--green-700);
     color: var(--white);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 8px 24px rgba(15, 107, 60, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+        0 8px 24px rgba(15, 107, 60, 0.2);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.24) 50%, transparent 70%);
+    translate: -130% 0;
+    pointer-events: none;
 }
 
 .btn-ghost {
@@ -359,8 +375,15 @@ section:focus {
 @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover {
         background: var(--green-800);
-        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 12px 30px rgba(15, 107, 60, 0.24);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.24),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+            0 12px 30px rgba(15, 107, 60, 0.26);
         transform: translateY(-1px);
+    }
+
+    .btn-primary:hover::after {
+        animation: btn-sheen 700ms var(--ease-out);
     }
 
     .btn-ghost:hover {
@@ -746,6 +769,16 @@ section:focus {
     background: radial-gradient(circle, rgba(163, 230, 53, 0.28) 0%, rgba(240, 253, 244, 0.35) 34%, transparent 68%);
 }
 
+.hero-glow--cool {
+    top: auto;
+    right: auto;
+    bottom: -340px;
+    left: -240px;
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(26, 35, 126, 0.06) 0%, rgba(220, 252, 231, 0.22) 36%, transparent 68%);
+}
+
 .hero-grid {
     position: relative;
     z-index: 1;
@@ -813,7 +846,16 @@ section:focus {
     padding-bottom: 50px;
 }
 
+.hero-stage {
+    position: relative;
+}
+
+.hero-mock {
+    position: relative;
+}
+
 .browser-card {
+    position: relative;
     overflow: hidden;
     background: var(--white);
     border: 1px solid var(--border);
@@ -955,7 +997,7 @@ section:focus {
 .chat-card {
     position: absolute;
     right: -18px;
-    bottom: 30px;
+    bottom: -20px;
     width: min(290px, 86%);
     padding: 14px;
     border: 1px solid var(--border);
@@ -1186,12 +1228,14 @@ section:focus {
 }
 
 .problem-card {
+    --tilt-lift: -4px;
+    --tilt-depth: 900px;
+    --glare: rgba(163, 230, 53, 0.15);
     padding: 26px;
     border: 1px solid var(--border-dark);
     border-radius: var(--radius-md);
     background: rgba(255, 255, 255, 0.035);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease-out);
 }
 
 .problem-number {
@@ -1218,9 +1262,9 @@ section:focus {
 
 @media (hover: hover) and (pointer: fine) {
     .problem-card:hover {
-        background: rgba(255, 255, 255, 0.06);
-        border-color: rgba(163, 230, 53, 0.28);
-        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.065);
+        border-color: rgba(163, 230, 53, 0.3);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 22px 44px rgba(0, 0, 0, 0.28);
     }
 }
 
@@ -1261,19 +1305,17 @@ section:focus {
 }
 
 .service-card {
+    --tilt-lift: -5px;
+    --tilt-depth: 950px;
+    --glare: rgba(163, 230, 53, 0.2);
     position: relative;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     padding: 26px;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background: var(--white);
     box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    transition:
-        transform 240ms var(--ease-out),
-        box-shadow 240ms var(--ease-out),
-        border-color 240ms var(--ease-out);
 }
 
 .service-card--featured {
@@ -1291,6 +1333,7 @@ section:focus {
     position: absolute;
     inset: 0 0 auto;
     height: 3px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     background: var(--green-600);
     transform: scaleX(0);
     transform-origin: left;
@@ -1317,6 +1360,21 @@ section:focus {
 .service-icon .icon {
     width: 21px;
     height: 21px;
+}
+
+.service-icon {
+    transform: translateZ(0);
+    transition:
+        transform 420ms var(--ease-out),
+        box-shadow 320ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .service-card:hover .service-icon,
+    .service-card.is-tilting .service-icon {
+        transform: translateZ(30px);
+        box-shadow: 0 12px 24px rgba(15, 107, 60, 0.18);
+    }
 }
 
 .service-index {
@@ -1390,12 +1448,12 @@ section:focus {
 
 @media (hover: hover) and (pointer: fine) {
     .service-card:hover {
-        border-color: #D5E5D5;
-        box-shadow: var(--shadow-md);
-        transform: translateY(-4px);
+        border-color: #CFE3D2;
+        box-shadow: 0 6px 14px rgba(11, 18, 32, 0.05), 0 24px 48px rgba(11, 18, 32, 0.12);
     }
 
-    .service-card:hover::before {
+    .service-card:hover::before,
+    .service-card.is-tilting::before {
         transform: scaleX(1);
     }
 }
@@ -1419,7 +1477,7 @@ section:focus {
     position: relative;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 26px;
+    gap: 22px;
 }
 
 .process-grid::before {
@@ -1428,6 +1486,7 @@ section:focus {
     top: 24px;
     right: 0;
     left: 0;
+    z-index: 0;
     height: 1px;
     background: var(--border-strong);
 }
@@ -1438,6 +1497,7 @@ section:focus {
     top: 24px;
     right: 0;
     left: 0;
+    z-index: 0;
     height: 1.5px;
     background: linear-gradient(90deg, var(--green-600) 0%, var(--green-700) 100%);
     transform: scaleX(0);
@@ -1452,11 +1512,15 @@ section:focus {
 
 .process-step {
     position: relative;
+    z-index: 1;
+    padding-top: 58px;
 }
 
 .step-number {
-    position: relative;
-    z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 22px;
+    z-index: 2;
     display: inline-grid;
     place-items: center;
     width: 48px;
@@ -1464,26 +1528,61 @@ section:focus {
     border: 1px solid var(--border-strong);
     border-radius: 50%;
     background: var(--white);
-    box-shadow: 0 0 0 7px var(--paper-alt);
+    box-shadow: 0 0 0 7px var(--paper-alt), 0 6px 14px rgba(11, 18, 32, 0.05);
     color: var(--green-700);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
+    transition:
+        transform 320ms var(--ease-out),
+        background-color 240ms var(--ease),
+        border-color 240ms var(--ease),
+        color 240ms var(--ease),
+        box-shadow 320ms var(--ease-out);
+}
+
+.process-card {
+    --tilt-lift: -4px;
+    --tilt-depth: 900px;
+    --glare: rgba(163, 230, 53, 0.2);
+    height: 100%;
+    padding: 24px 22px 26px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCFDFB 100%);
+    box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .process-step h3 {
-    margin-top: 22px;
-    font-size: 1.08rem;
+    font-size: 1.04rem;
     letter-spacing: -0.02em;
 }
 
 .process-step p {
-    max-width: 30ch;
     margin-top: 8px;
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     line-height: 1.65;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .process-step:hover {
+        z-index: 3;
+    }
+
+    .process-step:hover .step-number {
+        background: var(--green-700);
+        border-color: var(--green-700);
+        color: var(--white);
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 0 0 7px var(--paper-alt), 0 10px 22px rgba(15, 107, 60, 0.22);
+    }
+
+    .process-card:hover {
+        border-color: #CFE3D2;
+        box-shadow: 0 6px 14px rgba(11, 18, 32, 0.05), 0 22px 44px rgba(11, 18, 32, 0.1);
+    }
 }
 
 .process-cta {
@@ -1561,11 +1660,21 @@ section:focus {
 }
 
 .scorecard {
+    --tilt-lift: -3px;
+    --tilt-depth: 1000px;
+    --glare: rgba(15, 107, 60, 0.1);
     padding: 26px;
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background: var(--white);
     box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .scorecard:hover {
+        border-color: #D5E5D5;
+        box-shadow: 0 8px 18px rgba(11, 18, 32, 0.06), 0 28px 56px rgba(11, 18, 32, 0.12);
+    }
 }
 
 .scorecard-head {
@@ -1837,6 +1946,23 @@ section:focus {
     color: var(--white);
 }
 
+.cta-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(520px circle at var(--mx, 72%) var(--my, 28%), rgba(163, 230, 53, 0.16), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cta-card:hover::after {
+        opacity: 1;
+    }
+}
+
 .cta-bg {
     position: absolute;
     inset: 0;
@@ -1898,6 +2024,9 @@ section:focus {
 }
 
 .cta-panel {
+    --tilt-lift: -2px;
+    --tilt-depth: 1000px;
+    --glare: rgba(255, 255, 255, 0.14);
     position: relative;
     z-index: 1;
     padding: 24px;
@@ -2241,6 +2370,38 @@ section:focus {
     }
 }
 
+@keyframes lead-pop {
+    from {
+        opacity: 0;
+        transform: translateZ(32px) translateY(6px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateZ(88px) translateY(0) scale(1);
+    }
+}
+
+@keyframes float-soft {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+@keyframes btn-sheen {
+    from {
+        translate: -130% 0;
+    }
+
+    to {
+        translate: 130% 0;
+    }
+}
+
 .hero-anim {
     animation: hero-rise 540ms var(--ease-out) both;
 }
@@ -2299,25 +2460,183 @@ section:focus {
 
 .js .reveal {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+    translate: 0 14px;
+    transition:
+        opacity var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+        translate var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms);
 }
 
 .js .reveal.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
 }
 
 .reveal-d1 {
-    transition-delay: 55ms !important;
+    --reveal-delay: 55ms;
 }
 
 .reveal-d2 {
-    transition-delay: 95ms !important;
+    --reveal-delay: 95ms;
 }
 
 .reveal-d3 {
-    transition-delay: 125ms !important;
+    --reveal-delay: 125ms;
+}
+
+/* =========================================================
+   Profundidade 3D — camadas, tilt e brilho contextual
+   O movimento é seletivo: cena no hero, tilt em cartões-chave
+   e brilho que segue o ponteiro. Toque e redução de movimento
+   recebem a versão estática.
+   ========================================================= */
+
+.tilt {
+    --rx: 0deg;
+    --ry: 0deg;
+    --lift: 0px;
+    position: relative;
+    transform:
+        perspective(var(--tilt-depth, 1000px))
+        translate3d(0, var(--lift), 0)
+        rotateX(var(--rx))
+        rotateY(var(--ry));
+    transform-style: preserve-3d;
+    transition:
+        transform 520ms var(--ease-out),
+        box-shadow 320ms var(--ease-out),
+        border-color 320ms var(--ease-out),
+        background-color 320ms var(--ease-out);
+}
+
+.tilt.is-tilting {
+    transition:
+        transform 90ms linear,
+        box-shadow 320ms var(--ease-out),
+        border-color 320ms var(--ease-out),
+        background-color 320ms var(--ease-out);
+}
+
+.js .reveal.tilt {
+    transition:
+        opacity var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+        translate var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+        transform 520ms var(--ease-out) 0ms,
+        box-shadow 320ms var(--ease-out),
+        border-color 320ms var(--ease-out),
+        background-color 320ms var(--ease-out);
+}
+
+.js .reveal.tilt.is-tilting {
+    transition:
+        opacity var(--dur-reveal) var(--ease-out) 0ms,
+        translate var(--dur-reveal) var(--ease-out) 0ms,
+        transform 90ms linear 0ms,
+        box-shadow 320ms var(--ease-out),
+        border-color 320ms var(--ease-out),
+        background-color 320ms var(--ease-out);
+}
+
+/* Brilho que acompanha o ponteiro sobre os cartões */
+.tilt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--glare, rgba(163, 230, 53, 0.16)), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 320ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tilt:hover {
+        --lift: var(--tilt-lift, -4px);
+        z-index: 2;
+    }
+
+    .tilt:hover::after,
+    .tilt.is-tilting::after {
+        opacity: 1;
+    }
+}
+
+/* Cena do hero — perspectiva real e camadas em profundidade.
+   Ativa a partir de 1280px para manter a composição dentro da viewport. */
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+    .hero-stage {
+        perspective: 1500px;
+        perspective-origin: 56% 42%;
+    }
+
+    .hero-mock {
+        transform-style: preserve-3d;
+        transform: rotateX(var(--scene-rx, 0deg)) rotateY(var(--scene-ry, 0deg));
+    }
+
+    .hero.is-scene-live .hero-mock {
+        will-change: transform;
+    }
+
+    .hero-mock::before,
+    .hero-mock::after {
+        content: '';
+        position: absolute;
+        border-radius: 22px;
+        pointer-events: none;
+    }
+
+    .hero-mock::before {
+        inset: -18px -32px 72px 40px;
+        border: 1px solid rgba(15, 107, 60, 0.1);
+        background: linear-gradient(150deg, rgba(255, 255, 255, 0.78), rgba(220, 252, 231, 0.42));
+        box-shadow: 0 20px 44px rgba(11, 18, 32, 0.06);
+        transform: translateZ(-56px) translate(6px, -3px) rotate(1.4deg);
+    }
+
+    .hero-mock::after {
+        inset: -42px -60px 150px 84px;
+        border: 1px solid rgba(15, 107, 60, 0.07);
+        background: linear-gradient(150deg, rgba(236, 252, 203, 0.4), rgba(255, 255, 255, 0.28));
+        transform: translateZ(-112px) translate(10px, -6px) rotate(2.4deg);
+    }
+
+    .browser-card {
+        transform: translateZ(0);
+    }
+
+    .chat-card {
+        right: -12px;
+        transform: translateZ(48px);
+        animation: float-soft 7.5s ease-in-out 1.2s infinite;
+    }
+
+    .lead-badge {
+        transform: translateZ(88px);
+        animation:
+            lead-pop 440ms var(--ease-out) 740ms both,
+            float-soft 6.4s ease-in-out 1.4s infinite;
+    }
+
+    .hero.is-scene-live .browser-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        background: radial-gradient(340px circle at var(--gx, 62%) var(--gy, 30%), rgba(163, 230, 53, 0.15), transparent 62%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 420ms var(--ease);
+    }
+
+    .hero.is-scene-live:hover .browser-card::after {
+        opacity: 1;
+    }
+}
+
+/* Pausa as animações da cena quando o hero sai da tela */
+.hero.is-scene-paused .hero-mock,
+.hero.is-scene-paused .hero-mock * {
+    animation-play-state: paused !important;
 }
 
 /* =========================================================
@@ -2388,9 +2707,12 @@ section:focus {
     .faq-panel-inner,
     .floating-cta,
     .problem-card,
-    .service-card {
+    .service-card,
+    .tilt,
+    .tilt::after {
         transition-property: opacity, color, background-color, border-color !important;
         transition-duration: 160ms !important;
+        transition-delay: 0ms !important;
     }
 
     .hero-anim,
@@ -2402,6 +2724,27 @@ section:focus {
     .chat-status {
         opacity: 1;
         transform: none;
+        translate: none;
+    }
+
+    .hero-stage {
+        perspective: none;
+    }
+
+    .hero-mock,
+    .browser-card,
+    .chat-card,
+    .lead-badge,
+    .tilt {
+        transform: none !important;
+        animation: none !important;
+    }
+
+    .hero-mock::before,
+    .hero-mock::after,
+    .browser-card::after,
+    .tilt::after {
+        display: none !important;
     }
 
     .process-grid::after,
@@ -2441,10 +2784,11 @@ section:focus {
 
     .process-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 40px;
+        row-gap: 36px;
     }
 
-    .process-grid::before {
+    .process-grid::before,
+    .process-grid::after {
         display: none;
     }
 
